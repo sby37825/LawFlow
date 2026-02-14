@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ขอโทษนะคนดี</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;500;700&display=swap');
+        body { font-family: 'Kanit', sans-serif; }
+        .heart-beat { animation: beat 1.2s infinite; }
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        #noBtn { position: absolute; transition: 0.2s all ease; }
+    </style>
+</head>
+<body class="bg-pink-50 min-h-screen flex items-center justify-center overflow-hidden">
+
+    <div class="text-center p-8 bg-white rounded-3xl shadow-xl max-w-md w-full mx-4 z-10">
+        <div class="text-6xl mb-4 heart-beat">💝</div>
+        
+        <h1 class="text-3xl font-bold text-gray-800 mb-2">ขอโทษนะคร้าบ...</h1>
+        <p class="text-gray-600 mb-6">พี่รู้ตัวว่าผิดไปแล้ว ดีกันนะคนเก่ง <br> เดี๋ยวเลี้ยงชานมไข่มุก 10 แก้วเลย!</p>
+
+        <div class="flex flex-col gap-4 relative h-32 items-center justify-center">
+            <button onclick="forgive()" 
+                class="bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-10 rounded-full shadow-lg transform transition hover:scale-105 active:scale-95 w-48">
+                ให้อภัย 100%
+            </button>
+            
+            <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()"
+                class="bg-gray-400 text-white font-bold py-2 px-6 rounded-full w-32 text-sm">
+                ไม่ยกโทษให้!
+            </button>
+        </div>
+    </div>
+
+    <div class="absolute top-10 left-10 text-pink-200 text-4xl opacity-50">🌸</div>
+    <div class="absolute bottom-20 right-10 text-pink-200 text-4xl opacity-50">✨</div>
+
+    <script>
+        function moveButton() {
+            const btn = document.getElementById('noBtn');
+            // สุ่มตำแหน่งใหม่เพื่อให้ปุ่ม "ไม่ยกโทษ" วิ่งหนี
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+            
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        function forgive() {
+            document.querySelector('.text-center').innerHTML = `
+                <div class="text-6xl mb-4">🎉</div>
+                <h1 class="text-3xl font-bold text-green-600 mb-2">เย้! ขอบคุณครับ</h1>
+                <p class="text-gray-600 mb-6">สัญญาว่าจะไม่ทำตัวดื้ออีกแล้ว <br> เตรียมตัวไปกินของอร่อยได้เลย!</p>
+                <div class="text-4xl">🥰💖✨</div>
+            `;
+        }
+    </script>
+</body>
+</html>
